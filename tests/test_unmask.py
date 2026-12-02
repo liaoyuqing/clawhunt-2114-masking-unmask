@@ -40,18 +40,18 @@ def test_ac2_deformation_forms_each_counted():
         assert svc.unmask(raw) == "13800001111", raw
 
 
-def test_unknown_placeholder_kept_and_counted():
+def test_unknown_count_kept_and_counted():
     svc = _svc()
     out = svc.unmask("未知 [[PHONE_9]] 保留")
     assert "[[PHONE_9]]" in out
-    assert svc.unknown_placeholder == 1
+    assert svc.unknown_count == 1
 
 
-def test_restore_false_keeps_placeholder():
+def test_restore_false_keeps_masked_value():
     svc = _svc(restore=False)
     raw = "请联系 [[PHONE_1]] 确认。"
     assert svc.unmask(raw) == raw
-    assert svc.unknown_placeholder == 0
+    assert svc.unknown_count == 0
 
 
 # ---- AC3：JSON 输出还原后仍可 json.loads 且字段值正确 ----

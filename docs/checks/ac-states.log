@@ -9,5 +9,5 @@ AC3 | JSON字符串值还原正确 | 13800001111/虚构示例企业 | 1380000111
 AC3 | JSON非字符串字段不变 | level=3 | level=3 | docs/checks/demo.log
 AC4 | restore=false文本保持占位符 | [[PHONE_1]] | [[PHONE_1]] | docs/checks/demo.log
 AC4 | restore=false流式保持占位符 | [[PHONE_1]] | [[PHONE_1]] | docs/checks/demo.log
-EXTRA | 未知占位符原样保留并计数 | 1 | 1 | docs/checks/demo.log
+EXTRA | 未知标记原样保留并计数 | 1 | 1 | docs/checks/demo.log
 ALL | pytest用例总数 | 15 passed | 15 passed | docs/checks/pytest.log

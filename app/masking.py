@@ -21,9 +21,12 @@
 from __future__ import annotations
 
 import json
+import logging
 import re
 from dataclasses import dataclass, field
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
+
+logger = logging.getLogger(__name__)
 
 # 流式场景下，片尾 "[[..." 未闭合时最多缓冲的字符数。
 MAX_BUFFER = 24
@@ -67,7 +70,7 @@ class MaskingService:
     rules: List[Tuple[str, str]] = field(default_factory=lambda: list(_DEF_RULES))
     restore: bool = True
     max_buffer: int = MAX_BUFFER
-    unknown_placeholder: int = 0  # 未知占位符计数（只计数，不记原值）
+    unknown_count: int = 0  # 未知占位符计数（只计数，不记原值）
 
     # 预编译规则：[(name, compiled_regex)]
     _compiled: List[Tuple[str, "re.Pattern[str]"]] = field(init=False, repr=False, default_factory=list)
@@ -88,8 +91,9 @@ class MaskingService:
             key = _norm_key(match.group(1), match.group(2))
             if key in mapping:
                 return str(mapping[key])
-            # 未知占位符：原样保留，只计数一次。
-            self.unknown_placeholder += 1
+            # 未知占位符：原样保留，只计数一次（不记录原值）。
+            self.unknown_count += 1
+            logger.info("unknown_placeholder count=%d", self.unknown_count)
             return match.group(0)
 
         out = text

@@ -40,4 +40,4 @@ print("AC4 stream(restore=false) =>", repr(s5.stream_unmask(["统计 [[PHON", "E
 # 附加：未知占位符计数
 s6 = MaskingService(mapping=mapping)
 s6.unmask("未知 [[PHONE_9]] 保留")
-print("EXTRA unknown_placeholder =>", s6.unknown_placeholder)
+print("EXTRA unknown_count =>", s6.unknown_count)
